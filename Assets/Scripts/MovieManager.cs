@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class MovieManager : MonoBehaviour
 {
@@ -36,9 +37,11 @@ public class MovieManager : MonoBehaviour
         "今来た道は大分複雑だったけど、この先は大丈夫かな?",
         "そういえばペインターの位置も分からないし...\n色が戻るのはいつになるのやら..."
     };
+    private InputSystem_Actions.PlayerActions playerActions;
     private void Start()
     {
         animator = GetComponent<Animator>();
+        playerActions = InputManager.Instance.Actions.Player;
     }
     public void Begin()
     {
@@ -64,7 +67,7 @@ public class MovieManager : MonoBehaviour
             Coroutine cr = Talk_sm.StartCoroutine(Talk_sm.Show(Beginmes[i]));
             yield return cr;
             if (i == 0) Space.SetActive(true);
-            yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.Space));
+            yield return new WaitUntil(() => playerActions.ConversationNext.WasPressedThisFrame());
             if (i == 0) Space.SetActive(false);
         }
         animator.SetBool("DialogShow", false);
@@ -88,7 +91,7 @@ public class MovieManager : MonoBehaviour
         Coroutine cr = Talk_sm.StartCoroutine(Talk_sm.Show(Twowaymes[0]));
         yield return cr;
         Space.SetActive(true);
-        yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.Space));
+        yield return new WaitUntil(() => playerActions.ConversationNext.WasPressedThisFrame());
         Space.SetActive(false);
         animator.SetBool("DialogShow", false);
         yield return new WaitForSeconds(1.0f);
@@ -111,7 +114,7 @@ public class MovieManager : MonoBehaviour
             Coroutine cr = Talk_sm.StartCoroutine(Talk_sm.Show(Endingmes[i]));
             yield return cr;
             Space.SetActive(true);
-            yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.Space));
+            yield return new WaitUntil(() => playerActions.ConversationNext.WasPressedThisFrame());
             Space.SetActive(false);
         }
         animator.SetBool("DialogShow", false);
@@ -122,7 +125,7 @@ public class MovieManager : MonoBehaviour
             Vector3 targetPos = BOXn.transform.position + new Vector3(1.0f, 0f, 0f);
             while ((targetPos - BOXn.transform.position).sqrMagnitude > 0.001f)
             {
-                if (Input.GetKey(KeyCode.LeftShift)) smoothtime = 0.05f;
+                if (playerActions.Sprint.IsPressed()) smoothtime = 0.05f;
                 else smoothtime = 0.1f;
                 BOXn.transform.position = Vector3.SmoothDamp(BOXn.transform.position, targetPos, ref velocity, smoothtime);
                 yield return null;

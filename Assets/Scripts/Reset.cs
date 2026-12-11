@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class Reset : MonoBehaviour
 {
@@ -12,9 +13,12 @@ public class Reset : MonoBehaviour
     private Vector3 RespornPos;
     private AudioSource audiosource;
     private bool isDelayed;
+
+    private InputSystem_Actions.PlayerActions playerActions;
     // Start is called before the first frame update
     void Start()
     {
+        playerActions = InputManager.Instance.Actions.Player;
         isDelayed = false;
         StartCoroutine(Delay());
     }
@@ -22,7 +26,7 @@ public class Reset : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.R) && !UIM_ismovie.isMovie && !TM.nowTR && isDelayed)
+        if (playerActions.Reset.WasPressedThisFrame() && !UIM_ismovie.isMovie && !TM.nowTR && isDelayed)
         {
             RespornPos = GM.CheckPointPos;
             SceneManager.sceneLoaded += GameSceneLoaded;

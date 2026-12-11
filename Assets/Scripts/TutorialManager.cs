@@ -42,10 +42,12 @@ public class TutorialManager : MonoBehaviour
             "「R」キーを押すと、最後に踏んだチェックポイントからリセットできる。",
         "・溶けているパレットに色を塗り、先に進もう。"
     };
+    private InputSystem_Actions.PlayerActions playerActions;
 
     private void Start()
     {
         animator = GetComponent<Animator>();
+        playerActions = InputManager.Instance.Actions.Player;
     }
     public IEnumerator MoveTutorial()
     {
@@ -95,7 +97,7 @@ public class TutorialManager : MonoBehaviour
             animator.SetBool("TutorialDialogShow", true);
             yield return new WaitForSeconds(3.0f);
             Space.SetActive(true);
-            yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.Space));
+            yield return new WaitUntil(() => playerActions.ConversationNext.WasPressedThisFrame());
             Space.SetActive(false);
             animator.SetBool("TutorialDialogShow", false);
             yield return new WaitForSeconds(1.0f);
