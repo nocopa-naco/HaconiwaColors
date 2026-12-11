@@ -12,7 +12,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: s2327
+  companyName: DefaultCompany
   productName: HaconiwaColors
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
@@ -735,7 +735,7 @@ PlayerSettings:
   qnxGraphicConfPath: 
   apiCompatibilityLevel: 6
   captureStartupLogs: {}
-  activeInputHandler: 2
+  activeInputHandler: 1
   windowsGamepadBackendHint: 0
   cloudProjectId: 28790081-1e00-4297-b99e-749d641cd169
   framebufferDepthMemorylessMode: 0
